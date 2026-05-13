@@ -1,0 +1,21 @@
+services:
+  colmap3d:
+    build: .
+    ports:
+      - "7860:7860"
+    volumes:
+      - colmap_workspaces:/tmp
+    environment:
+      - PYTHONUNBUFFERED=1
+    # Uncomment for GPU support (requires nvidia-container-toolkit):
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    restart: unless-stopped
+
+volumes:
+  colmap_workspaces:
